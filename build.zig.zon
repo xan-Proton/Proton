@@ -1,0 +1,1 @@
+.{ .name = .xan_proton, .fingerprint = 0xad12b1aa57b4d9d2, .version = "0.1.0", .minimum_zig_version = "0.17.1", .paths = .{ "build.zig", "build.zig.zon", "bloodstrike" } }

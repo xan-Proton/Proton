@@ -44,3 +44,5 @@ python3 -B bloodstrike/test_scene.py
 Offline completion, graphics and presentation tests are useful for regression testing. They do not establish a gameplay FPS gain.
 
 See [component forks and exact revisions](bloodstrike/COMPONENTS.md) for the prepared Wine, DXVK and low latency layer sources.
+
+[Zig build entry points and migration status](bloodstrike/BUILD-ZIG.md) are available for all four repositories.

@@ -4,9 +4,9 @@ These branches preserve the prepared component sources for the Blood Strike buil
 
 | Project | Branch | Commit |
 |---|---|---|
-| wine | [bloodstrike](https://github.com/xan-Proton/wine/tree/bloodstrike) | [45665f8c9d](https://github.com/xan-Proton/wine/commit/45665f8c9df279afb2983dee12cf8d13b401362a) |
-| dxvk | [bloodstrike](https://github.com/xan-Proton/dxvk/tree/bloodstrike) | [3bc2395331](https://github.com/xan-Proton/dxvk/commit/3bc23953318d05b5f81b7a918bbd401e2e776665) |
-| low_latency_layer | [bloodstrike](https://github.com/xan-Proton/low_latency_layer/tree/bloodstrike) | [0765fce55f](https://github.com/xan-Proton/low_latency_layer/commit/0765fce55fec233f6a0c289c7df0b0d0ae5642d5) |
+| wine | [bloodstrike](https://github.com/xan-Proton/wine/tree/bloodstrike) | [a5b06eb69d](https://github.com/xan-Proton/wine/commit/a5b06eb69dbec4d16b95fb54861b533521db1bcf) |
+| dxvk | [bloodstrike](https://github.com/xan-Proton/dxvk/tree/bloodstrike) | [d1361e1b7a](https://github.com/xan-Proton/dxvk/commit/d1361e1b7a0642331686e541bc9eb47162fbb65e) |
+| low_latency_layer | [bloodstrike](https://github.com/xan-Proton/low_latency_layer/tree/bloodstrike) | [ecbd01abbd](https://github.com/xan-Proton/low_latency_layer/commit/ecbd01abbd2c45ca0b1ac7bc7291a2ec0599f2d2) |
 
 Wine includes native Wayland selection and the SHM2 completion reply changes. DXVK includes the prepared cache, tracing, state and command changes. The low latency layer contains inherited GE preparation with no additional Blood Strike performance claim.
 

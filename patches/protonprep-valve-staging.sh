@@ -65,20 +65,7 @@ apply_all_in_dir() {
 
     # openvr is excluded from the Blood Strike distribution.
 
-    pushd vkd3d-proton
-    git reset --hard HEAD
-    git clean -xdf
-    # Some patches touch the nested dxbc-spirv subproject, so reset it too.
-    git submodule foreach --recursive 'git reset --hard HEAD && git clean -xdf'
-    echo "VKD3D-PROTON: prevent stalled present waits from deadlocking swapchain teardown"
-    echo "VKD3D-PROTON: don't map the parent process image for engine detection (EAC untrusted file, Star Citizen/Hunt)"
-    echo "VKD3D-PROTON: clamp wave size for Silent Hill: Townfall (GPU hang on wave64-only AMD GPUs, #1014)"
-    echo "VKD3D-PROTON: dxbc-spirv: upstream boolean evaluation cache and fixes from 2026-11-28 (Black Desert shader compile hang, #1008)"
-    echo "VKD3D-PROTON: dxbc-spirv: upstream fix for the cache above, 05f37887 (shader miscompiles in 11-15, #1032)"
-    echo "VKD3D-PROTON: disable VK_EXT_descriptor_heap on NVIDIA's driver (black scene with only the HUD visible, vkd3d-proton#2872), PROTON_VKD3D_DESCRIPTOR_HEAP=1 keeps it"
-    echo "VKD3D-PROTON: skip the present when Wine's managed swapchain has no free image (ARC Raiders crash on Wine-Wayland, #1141)"
-    apply_all_in_dir "../patches/vkd3d-proton/"
-    popd
+    # xan!Proton omits VKD3D-Proton. Wine vkd3d-shader remains required.
 
     # dxvk-nvapi is excluded from the Blood Strike distribution.
 

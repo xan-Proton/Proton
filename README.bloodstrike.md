@@ -7,8 +7,9 @@ Experimental native Wayland compatibility tool for Blood Strike (Steam AppID 319
 Use a dedicated, fresh checkout on x86-64 Linux. You need Git, Python 3, GNU Make, Podman, flock and the usual Proton build prerequisites. The preparation script resets and cleans component repositories, including untracked files. Keep your own changes outside the checkout before preparing it.
 
 ```sh
-git clone --recursive --branch bloodstrike/shm2 https://github.com/xan-Proton/Proton.git xan-proton
+git clone --branch bloodstrike https://github.com/xan-Proton/Proton.git xan-proton
 cd xan-proton
+git submodule update --init --recursive $(git config -f .gitmodules --get-regexp 'submodule.*.path' | awk '$2 != "vkd3d-proton" {print $2}')
 bash bloodstrike/build.sh
 ```
 
@@ -19,7 +20,7 @@ The controller uses the pinned Steam Runtime 4 SDK. It writes to a sibling direc
 - **xan!Wine** uses Valve Wine plus GE preparation and two local patches applied in the staged Wine source. The Wayland patch removes X11 driver selection. The SHM2 patch adds the x64 opt-in tracer, supported Intel hybrid CPU placement for wineserver and negotiated shared replies for completion port posting and removal. Each busy posting thread can request a 4 KiB page. The server still validates requests and preserves ordering. A short bounded spin trades CPU time for lower latency. Standard pipes remain available for startup and incompatible peers.
 - **xan!DXVK** uses the pinned DXVK submodule. Preparation applies GE changes followed by cache-reads, cache-tail, trace and compact patches. The build controller prunes application profiles. State comparison and compact buffer-range commands are included. Keep generic CPU tuning for distribution. The earlier Alder Lake tuning experiment was machine-specific and is excluded.
 - **Proton** packages the launcher and its scheduler, scene and trace helpers. Native Wayland is required. Steam overlay injection is disabled. Intel and AMD are the intended graphics targets. The build omits VR, FEX, Discord RPC, NVAPI, FFmpeg, GStreamer, Mono, Gecko, D7VK, cnc-ddraw and the general game-fix database. Missing components may affect media playback, controllers and other applications. Steam client integration and Windows audio remain.
-- **VKD3D-Proton and the low latency layer** retain pinned upstream sources and GE preparation. No additional repositories are required for these changes.
+- **VKD3D-Proton** is omitted from preparation, compilation and DLL installation. DXVK provides DirectX 11 for the tested game path. Wine vkd3d and vkd3d-shader remain as Wine shader compiler dependencies. The low latency layer keeps its pinned source and GE preparation.
 
 Do not apply prepared submodule snapshots on top of these patches. Review the Wine request layout, reply padding and synchronization on each rebase. Upstream licenses and attribution remain applicable.
 

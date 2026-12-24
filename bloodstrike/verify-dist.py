@@ -27,6 +27,7 @@ for name in required:
     if not (dist/name).is_file():
         raise SystemExit('Required file missing: '+name)
 for name in [
+    'files/lib/wine/vkd3d-proton',
     'protonfixes','files/lib/wine/discord-rpc-bridge','files/lib/wine/nvapi',
     'files/lib/wine/nvidia-libs','files/lib/wine/d7vk','files/lib/wine/cnc-ddraw',
     'files/share/fex-emu','files/share/openxr','files/share/xalia',
